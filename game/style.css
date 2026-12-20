@@ -1,0 +1,24 @@
+/* Skythread page frame: the canvas is the whole game, scaled to fit the window. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #071018; height: 100%; overflow: hidden; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: radial-gradient(120% 90% at 50% 0%, #16324a 0%, #0a1a28 55%, #050d14 100%);
+  color: #eaf4ff;
+}
+#stage {
+  height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+}
+#sky {
+  width: min(100vw, calc((100vh - 34px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(140,200,255,.25);
+  background: #79b5dd; cursor: crosshair; touch-action: none;
+}
+#hintbar { font-size: 13px; letter-spacing: .04em; color: #b9d6ee; user-select: none; }
+@media (max-height: 560px) { #hintbar { display: none; } }
+/* Screenshot scenes fill the frame exactly: the canvas is the whole picture. */
+body.shot #hintbar { display: none; }
+body.shot #stage { gap: 0; }
+body.shot #sky { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
